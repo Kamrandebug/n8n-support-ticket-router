@@ -1,0 +1,454 @@
+{
+  "name": "ticket-router",
+  "nodes": [
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.body.category }}",
+                    "rightValue": "billing",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "id": "153025b5-bfe4-41d8-97db-f92e0cffff1c"
+                  }
+                ],
+                "combinator": "and"
+              }
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "id": "f9d8c00c-05dc-417c-ae87-ac9f81f87067",
+                    "leftValue": "={{ $json.body.category }}",
+                    "rightValue": "shipping",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              }
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "id": "1190e6b9-6187-48c7-bb80-a662eb2f94d3",
+                    "leftValue": "={{ $json.body.category }}",
+                    "rightValue": "technical",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              }
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "id": "856514a1-233d-4202-a12b-56c3829a28f4",
+                    "leftValue": "={{ $json.body.category }}",
+                    "rightValue": "refund",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              }
+            }
+          ]
+        },
+        "options": {
+          "fallbackOutput": "extra"
+        }
+      },
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.4,
+      "position": [
+        -1136,
+        -368
+      ],
+      "id": "47cc5912-1a97-4adf-b6be-a1d6db526fe1",
+      "name": "Switch"
+    },
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "230036d4-db7e-41bf-bda0-1afdebd5d61e",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        -1328,
+        -336
+      ],
+      "id": "edbed9cb-8c13-4dd3-bdb6-d9665055f19a",
+      "name": "Webhook",
+      "webhookId": "230036d4-db7e-41bf-bda0-1afdebd5d61e"
+    },
+    {
+      "parameters": {
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "value": "#kamran",
+          "mode": "name"
+        },
+        "text": "=🎫 New Support Ticket\n\nFrom: {{ $json.body.from }}\nSubject: {{ $json.body.subject }}\nCategory: {{ $json.body.category }}\nPriority: {{ $json.body.priority }}\nTicket ID: {{ $json.body.ticket_id }}",
+        "otherOptions": {}
+      },
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2.4,
+      "position": [
+        -512,
+        -480
+      ],
+      "id": "c09d5e67-15c8-4678-9dce-35f1b832ab78",
+      "name": "Send a message",
+      "webhookId": "141204ff-eb9a-4cf3-88d3-b5b99f343636",
+      "credentials": {
+        "slackApi": {
+          "id": "ykZDHOVzBNijVwUo",
+          "name": "Slack account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "https://docs.google.com/spreadsheets/d/1dB1eOCe4fTu3pcTWjoJJuk4GDlOkmM-dlhHp93XSH7Y/edit?usp=sharing",
+          "mode": "url"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1dB1eOCe4fTu3pcTWjoJJuk4GDlOkmM-dlhHp93XSH7Y/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "category": "={{ $json.body.category }}",
+            "subject": "={{ $json.body.subject }}",
+            "ticket_id": "={{ $json.body.ticket_id }}",
+            "from": "={{ $json.body.from }}",
+            "priority": "={{ $json.body.priority }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "ticket_id",
+              "displayName": "ticket_id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "from",
+              "displayName": "from",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "subject",
+              "displayName": "subject",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "category",
+              "displayName": "category",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "priority",
+              "displayName": "priority",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "params",
+              "displayName": "params",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "query",
+              "displayName": "query",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "body",
+              "displayName": "body",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "webhookUrl",
+              "displayName": "webhookUrl",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "executionMode",
+              "displayName": "executionMode",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        -704,
+        -352
+      ],
+      "id": "691b43e4-dcc7-46ec-b7d5-f8e591d4f425",
+      "name": "Append row in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "tQLt40kiapJCeVCQ",
+          "name": "OAuth Account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "project": {
+          "__rl": true,
+          "value": "10002",
+          "mode": "list",
+          "cachedResultName": "Support"
+        },
+        "issueType": {
+          "__rl": true,
+          "value": "10012",
+          "mode": "list",
+          "cachedResultName": "[System] Problem"
+        },
+        "summary": "={{ $json.body.subject }}",
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.jira",
+      "typeVersion": 1,
+      "position": [
+        -480,
+        -224
+      ],
+      "id": "200aaae6-dfd8-4159-ab12-e036d98e319b",
+      "name": "Create an issue",
+      "credentials": {
+        "jiraSoftwareCloudApi": {
+          "id": "zkzfrsPSwFVTN5Gr",
+          "name": "Jira SW Cloud account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sendTo": "kamran.debug@gmail.com",
+        "subject": "={{ $json.body.subject }}",
+        "emailType": "text",
+        "message": "=💸 Refund Request Received  Ticket ID: {{ $json.body.ticket_id }} From: {{ $json.body.from }} Subject: {{ $json.body.subject }} Priority: {{ $json.body.priority }}  Please process this refund request.",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        -720,
+        -144
+      ],
+      "id": "3e07b1f1-a077-4cf4-96b0-45cb158d0834",
+      "name": "Send a message1",
+      "webhookId": "8f14b646-6d1f-4960-b030-72a70e0c7006",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "Y7Z6wNFeeYDqDLNR",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "value": "#general",
+          "mode": "name"
+        },
+        "text": "=📬 Unrouted Support Ticket  Ticket ID: {{ $json.body.ticket_id }} From: {{ $json.body.from }} Subject: {{ $json.body.subject }} Category: {{ $json.body.category }} Priority: {{ $json.body.priority }}  ⚠️ This ticket didn't match any category — needs manual review.",
+        "otherOptions": {}
+      },
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2.4,
+      "position": [
+        -944,
+        -32
+      ],
+      "id": "d02ebcbd-6eb9-4b55-a5d3-15e31fba006d",
+      "name": "Send a message2",
+      "webhookId": "2acb52aa-194d-4e23-b585-ac65c2b19ee9",
+      "credentials": {
+        "slackApi": {
+          "id": "ykZDHOVzBNijVwUo",
+          "name": "Slack account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "Switch",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Switch": {
+      "main": [
+        [
+          {
+            "node": "Send a message",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Append row in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Create an issue",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Send a message1",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Send a message2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": false
+  },
+  "versionId": "da6cfa11-9e12-4790-941e-0814dd3ce5a0",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "0a676f8b247348b6a05f02778f01dd9a230da7cd359c1c457e2090f10d6e6e71"
+  },
+  "id": "20ffUvYt6rcBPhUW",
+  "tags": []
+}
